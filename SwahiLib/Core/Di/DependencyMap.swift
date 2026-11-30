@@ -252,5 +252,6 @@ struct DependencyMap {
             )
         }.inObjectScope(.container)
 
+        registerGameDependencies(in: container)
     }
 }

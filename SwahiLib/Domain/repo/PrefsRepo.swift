@@ -24,6 +24,16 @@ class PrefsRepo {
         set { userDefaults.set(newValue, forKey: PrefConstants.shownParentalGate) }
     }
     
+    var gameMusicEnabled: Bool {
+        get { userDefaults.object(forKey: PrefConstants.gameMusicEnabled) as? Bool ?? true }
+        set { userDefaults.set(newValue, forKey: PrefConstants.gameMusicEnabled) }
+    }
+    
+    var gameSfxEnabled: Bool {
+        get { userDefaults.object(forKey: PrefConstants.gameSfxEnabled) as? Bool ?? true }
+        set { userDefaults.set(newValue, forKey: PrefConstants.gameSfxEnabled) }
+    }
+    
     var isDataLoaded: Bool {
         get { userDefaults.bool(forKey: PrefConstants.isLoaded) }
         set { userDefaults.set(newValue, forKey: PrefConstants.isLoaded) }

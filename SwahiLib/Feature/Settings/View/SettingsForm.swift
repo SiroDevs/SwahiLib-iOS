@@ -39,6 +39,8 @@ struct SettingsForm: View {
                 }
             }
 
+            GameSettingsSection(soundPlayer: DiContainer.shared.resolve(GameSoundPlayer.self))
+
             #if !DEBUG
             if !viewModel.isProUser {
                 SettingsSection(header: "Swahilib Pro") {

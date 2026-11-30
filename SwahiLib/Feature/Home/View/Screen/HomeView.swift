@@ -27,6 +27,11 @@ struct HomeView: View {
         stateContent
         .edgesIgnoringSafeArea(.bottom)
         .task { viewModel.fetchData() }
+        .task {
+            await MainActor.run {
+                DiContainer.shared.resolve(GameViewModelFactory.self).makeGamesHub().onAppOpen()
+            }
+        }
         .onAppear {
             #if !DEBUG
             guard !launchPromptHandled else { return }
@@ -71,6 +76,11 @@ struct HomeView: View {
                         LibraryView(viewModel: libraryViewModel, homeViewModel: viewModel)
                             .tabItem {
                                 Label("Maktaba", systemImage: "books.vertical.fill")
+                            }
+                        
+                        EngageView(homeViewModel: viewModel)
+                            .tabItem {
+                                Label(localized("games.tab.title"), systemImage: "gamecontroller.fill")
                             }
                     }
                     .environment(\.horizontalSizeClass, .compact)
