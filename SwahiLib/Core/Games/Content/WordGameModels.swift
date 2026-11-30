@@ -75,7 +75,7 @@ struct SpellingResult {
     let secondsSpent: Int
 }
 
-struct HangmanRound: Equatable, Codable {
+struct HangmanRound: Equatable {
     static let maxWrongGuesses = 6
 
     let answer: String
@@ -96,6 +96,34 @@ struct HangmanRound: Equatable, Codable {
     var isWon: Bool { answer.allSatisfy { isRevealed($0) } }
     var isLost: Bool { wrongGuesses >= HangmanRound.maxWrongGuesses }
     var isOver: Bool { isWon || isLost }
+}
+
+// Character is not Codable, so guessed letters are saved as strings.
+extension HangmanRound: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case answer, hint, sourceWordRid, guessedLetters, wrongGuesses
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let letters = try container.decode([String].self, forKey: .guessedLetters)
+        self.init(
+            answer: try container.decode(String.self, forKey: .answer),
+            hint: try container.decode(String.self, forKey: .hint),
+            sourceWordRid: try container.decode(Int.self, forKey: .sourceWordRid),
+            guessedLetters: Set(letters.compactMap { $0.first }),
+            wrongGuesses: try container.decode(Int.self, forKey: .wrongGuesses)
+        )
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(answer, forKey: .answer)
+        try container.encode(hint, forKey: .hint)
+        try container.encode(sourceWordRid, forKey: .sourceWordRid)
+        try container.encode(guessedLetters.map { String($0) }.sorted(), forKey: .guessedLetters)
+        try container.encode(wrongGuesses, forKey: .wrongGuesses)
+    }
 }
 
 struct HangmanSessionResult {
