@@ -37,6 +37,8 @@ struct PrefConstants {
     static let notificationHour = "notificationHourKey"
     static let notificationMinute = "notificationMinuteKey"
     static let trialUsagePrefix = "trialUsageKey_"
+    static let gameMusicEnabled = "gameMusicEnabledKey"
+    static let gameSfxEnabled = "gameSfxEnabledKey"
 }
 
 struct AppSecrets {

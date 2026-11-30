@@ -15,6 +15,7 @@ struct SettingsView: View {
     
     @State private var showPaywall: Bool = false
     @State private var showResetAlert: Bool = false
+    @State private var showResetGamesAlert: Bool = false
     @State private var restartTheApp = false
 
     var body: some View {
@@ -40,6 +41,14 @@ struct SettingsView: View {
         } message: {
             Text(L10n.resetDataAlertDesc)
         }
+        .alert(localized("settings.games.reset.title"), isPresented: $showResetGamesAlert) {
+            Button(L10n.cancel, role: .cancel) { }
+            Button(L10n.okay, role: .destructive) {
+                Task { await DiContainer.shared.resolve(EngagementRepo.self).clearAllEngagementData() }
+            }
+        } message: {
+            Text(localized("settings.games.reset.message"))
+        }
         .sheet(isPresented: $showPaywall) {
             PaywallView(displayCloseButton: true)
         }
@@ -60,6 +69,11 @@ struct SettingsView: View {
                         showResetAlert = true
                     } label: {
                         Label(L10n.resetData, systemImage: "exclamationmark.triangle.fill")
+                    }
+                    Button {
+                        showResetGamesAlert = true
+                    } label: {
+                        Label(localized("settings.games.reset.title"), systemImage: "gamecontroller.fill")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
