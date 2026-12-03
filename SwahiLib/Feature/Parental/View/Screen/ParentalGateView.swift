@@ -11,7 +11,6 @@ struct ParentalGateView: View {
     @State private var answer: String = ""
     @State private var errorMessage: String?
     @State private var isShaking = false
-    @FocusState private var isTextFieldFocused: Bool
     
     var onSuccess: () -> Void
     
@@ -27,7 +26,8 @@ struct ParentalGateView: View {
             Color(.systemBackground)
                 .ignoresSafeArea()
             
-            VStack(spacing: 32) {
+            ScrollView {
+            VStack(spacing: 24) {
                 VStack(spacing: 12) {
                     Image(systemName: "lock.shield")
                         .font(.system(size: 50))
@@ -63,32 +63,18 @@ struct ParentalGateView: View {
                             .foregroundColor(.blue)
                     }
                     
-                    TextField("Andika jibu hapa", text: $answer)
-                        .keyboardType(.numberPad)
+                    Text(answer.isEmpty ? localized("Andika jibu hapa") : answer)
                         .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .focused($isTextFieldFocused)
+                        .foregroundColor(answer.isEmpty ? .secondary : .primary)
+                        .frame(maxWidth: .infinity, minHeight: 28)
                         .padding()
                         .background(
                             RoundedRectangle(cornerRadius: 16)
                                 .fill(Color(.systemGray6))
-                                .stroke(isTextFieldFocused ? Color.blue : Color.clear, lineWidth: 2)
-                        )
-                        .overlay(
-                            HStack {
-                                Spacer()
-                                if !answer.isEmpty {
-                                    Button(action: {
-                                        answer = ""
-                                    }) {
-                                        Image(systemName: "xmark.circle.fill")
-                                            .foregroundColor(.gray)
-                                    }
-                                    .padding(.trailing, 16)
-                                }
-                            }
                         )
                         .modifier(ParentalShakeEffect(animatableData: isShaking ? 1 : 0))
+                    
+                    NumberPad(text: $answer)
                 }
                 .padding()
                 .background(
@@ -137,20 +123,15 @@ struct ParentalGateView: View {
                 .padding(.horizontal)
                 .padding(.top, 8)
                 
-                Spacer()
             }
-            .padding(.top, 40)
-        }
-        .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                isTextFieldFocused = true
+            .padding(.vertical, 24)
             }
         }
     }
     
     private func validateAnswer() {
         guard let userAnswer = Int(answer) else {
-            showError("Tafadhali andika nambari tu")
+            showError(localized("Tafadhali andika nambari tu"))
             return
         }
         
@@ -159,7 +140,7 @@ struct ParentalGateView: View {
             generator.notificationOccurred(.success)
             onSuccess()
         } else {
-            showError("Jibu si sahihi. Jaribu tena.")
+            showError(localized("Jibu si sahihi. Jaribu tena."))
         }
     }
     
