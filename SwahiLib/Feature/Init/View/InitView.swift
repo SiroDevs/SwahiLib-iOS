@@ -15,12 +15,10 @@ struct InitView: View {
     
     @State private var navigateToNextScreen = false
     
-    var showPaywallOnLaunch: Bool = false
-    
     var body: some View {
         Group {
             if navigateToNextScreen {
-                HomeView(showPaywallOnLaunch: showPaywallOnLaunch)
+                HomeView()
             } else {
                 mainContent
             }

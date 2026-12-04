@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct HomeView: View {
     @StateObject private var viewModel: HomeViewModel = {
@@ -17,12 +16,6 @@ struct HomeView: View {
         DiContainer.shared.resolve(LibraryViewModel.self)
     }()
     
-    /// Set by the splash flow right after a first-time user passes the parental gate.
-    var showPaywallOnLaunch: Bool = false
-    
-    @State private var showPaywall = false
-    @State private var launchPromptHandled = false
-    
     var body: some View {
         stateContent
         .edgesIgnoringSafeArea(.bottom)
@@ -31,19 +24,6 @@ struct HomeView: View {
             await MainActor.run {
                 DiContainer.shared.resolve(GameViewModelFactory.self).makeGamesHub().onAppOpen()
             }
-        }
-        .onAppear {
-            #if !DEBUG
-            guard !launchPromptHandled else { return }
-            launchPromptHandled = true
-            if !viewModel.isProUser
-                && (showPaywallOnLaunch || viewModel.prefsRepo.approveShowingPrompt(hours: 5)) {
-                showPaywall = true
-            }
-            #endif
-        }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(displayCloseButton: true)
         }
         .fullScreenCover(item: $viewModel.homeDestination) { destination in
             NavigationStack {

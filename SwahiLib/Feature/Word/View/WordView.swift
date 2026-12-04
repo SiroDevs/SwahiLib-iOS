@@ -7,7 +7,6 @@
 
 import SwiftUI
 import RevenueCat
-import RevenueCatUI
 
 struct WordView: View {
     @Environment(\.dismiss) private var dismiss
@@ -53,11 +52,7 @@ struct WordView: View {
             }
         )
         .trialGateAlert($trialDialog, onUpgrade: { showPaywall = true })
-        .sheet(isPresented: $showPaywall) {
-            #if !DEBUG
-                PaywallView(displayCloseButton: true)
-            #endif
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .toolbar(.hidden, for: .tabBar)
         .toolbarTitleDisplayMode(.inline)
         .task(

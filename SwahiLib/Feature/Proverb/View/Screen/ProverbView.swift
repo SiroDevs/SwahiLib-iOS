@@ -7,7 +7,6 @@
 
 import SwiftUI
 import RevenueCat
-import RevenueCatUI
 
 struct ProverbView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -53,11 +52,7 @@ struct ProverbView: View {
             }
         )
         .trialGateAlert($trialDialog, onUpgrade: { showPaywall = true })
-        .sheet(isPresented: $showPaywall) {
-            #if !DEBUG
-                PaywallView(displayCloseButton: true)
-            #endif
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .toolbar(.hidden, for: .tabBar)
         .task({viewModel.loadProverb(proverb)})
         .onChange(of: viewModel.uiState) { newState in

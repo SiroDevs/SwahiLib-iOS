@@ -1,15 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    "?" : {
-
-    },
-    "(+%lld)" : {
-
-    },
+    "" : {},
     "%@%@" : {
       "localizations" : {
         "en" : {
@@ -20,15 +12,10 @@
         }
       }
     },
-    "%lld" : {
-
-    },
-    "%lld %%" : {
-
-    },
-    "%lld XP" : {
-
-    },
+    "%lld" : {},
+    "%lld %%" : {},
+    "%lld XP" : {},
+    "%lld%%" : {},
     "%lld. %@" : {
       "localizations" : {
         "en" : {
@@ -39,24 +26,69 @@
         }
       }
     },
-    "%lld%%" : {
-
-    },
-    "+" : {
-
-    },
-    "+%lld XP" : {
-
-    },
-    "=" : {
-
-    },
-    "A → Z" : {
-
-    },
-    "A quick rating helps other people find the app." : {
-
-    },
+    "(+%lld)" : {},
+    "+" : {},
+    "+%lld XP" : {},
+    "=" : {},
+    "?" : {},
+    "A quick rating helps other people find the app." : {},
+    "A → Z" : {},
+    "Andika neno, maana, mfano au chochote katika kisanduku" : {},
+    "Anza kutafuta" : {},
+    "Are you enjoying the app?" : {},
+    "Chagua Mandhari" : {},
+    "Chaguo za utafutaji" : {},
+    "Endelea" : {},
+    "Fungua Mipangilio" : {},
+    "Futa" : {},
+    "Futa Historia ya Siku?" : {},
+    "Futa Historia ya Usomaji?" : {},
+    "Futa Historia ya Utafutaji?" : {},
+    "Ghairi" : {},
+    "Haipatikani" : {},
+    "Historia" : {},
+    "Historia ya Siku" : {},
+    "Ili kuendelea, jibu swali hili:" : {},
+    "Kamusi ya Kiswahili" : {},
+    "Later" : {},
+    "Lo! Jamani!" : {},
+    "MAANA" : {},
+    "METHALI AMBATANISHI %lld" : {},
+    "MNYAMBULIKO" : {},
+    "Maktaba" : {},
+    "Matokeo" : {},
+    "Mfano: " : {},
+    "Mipangilio" : {},
+    "Mwelekeo" : {},
+    "Neno na Methali ya Siku" : {},
+    "No" : {},
+    "Retry" : {},
+    "Review Now" : {},
+    "Sawa" : {},
+    "Sehemu" : {},
+    "SwahiLib" : {},
+    "Tafuta" : {},
+    "Tafuta Kamusi kwa Kina" : {},
+    "Tafuta Katikati ya Maneno" : {},
+    "Tafuta Mwanzo wa Maneno" : {},
+    "Tafuta Mwisho wa Maneno" : {},
+    "Tafuta kwa Kina" : {},
+    "Tafuta kwa Sauti" : {},
+    "Tazama Maelezo Zaidi" : {},
+    "Upgrade" : {},
+    "Upgrade to PRO" : {},
+    "Utaondoa maneno na methali zote za siku zilizopita." : {},
+    "Utaondoa usomaji wako wa hivi karibuni." : {},
+    "Utaondoa utafutaji wako wa hivi karibuni." : {},
+    "Vipendwa" : {},
+    "Vipendwa kwanza" : {},
+    "Wakati wa Arifa" : {},
+    "Wazazi Pekee" : {},
+    "Wezesha Arifa (Notifications)" : {},
+    "Would you leave a review?" : {},
+    "Yes" : {},
+    "You are currently limited to only 1 listing" : {},
+    "Z → A" : {},
     "achievement.centurion.description" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -295,40 +327,6 @@
         }
       }
     },
-    "achievement.level_5.description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reach level 5."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fikia kiwango cha 5."
-          }
-        }
-      }
-    },
-    "achievement.level_5.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Level 5"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kiwango cha 5"
-          }
-        }
-      }
-    },
     "achievement.level_10.description" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -393,6 +391,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kiwango cha 25"
+          }
+        }
+      }
+    },
+    "achievement.level_5.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reach level 5."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fikia kiwango cha 5."
+          }
+        }
+      }
+    },
+    "achievement.level_5.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 5"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiwango cha 5"
           }
         }
       }
@@ -822,40 +854,6 @@
         }
       }
     },
-    "achievement.word_collector_50.description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Learn 50 words."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jifunze maneno 50."
-          }
-        }
-      }
-    },
-    "achievement.word_collector_50.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Word Hoarder"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mkusanya Maneno Mahiri"
-          }
-        }
-      }
-    },
     "achievement.word_collector_200.description" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -886,6 +884,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kamusi Tembezi"
+          }
+        }
+      }
+    },
+    "achievement.word_collector_50.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn 50 words."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jifunze maneno 50."
+          }
+        }
+      }
+    },
+    "achievement.word_collector_50.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Word Hoarder"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mkusanya Maneno Mahiri"
           }
         }
       }
@@ -1264,24 +1296,6 @@
         }
       }
     },
-    "Andika jibu hapa" : {
-
-    },
-    "Andika neno, maana, mfano au chochote katika kisanduku" : {
-
-    },
-    "Anza kutafuta" : {
-
-    },
-    "Are you enjoying the app?" : {
-
-    },
-    "Chagua Mandhari" : {
-
-    },
-    "Chaguo za utafutaji" : {
-
-    },
     "challenge.activityMeta" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1588,9 +1602,6 @@
         }
       }
     },
-    "Endelea" : {
-
-    },
     "event.christmas.description" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1794,21 +1805,6 @@
           }
         }
       }
-    },
-    "Fungua Mipangilio" : {
-
-    },
-    "Futa" : {
-
-    },
-    "Futa Historia ya Siku?" : {
-
-    },
-    "Futa Historia ya Usomaji?" : {
-
-    },
-    "Futa Historia ya Utafutaji?" : {
-
     },
     "game.answerIs" : {
       "extractionState" : "manual",
@@ -3816,23 +3812,6 @@
         }
       }
     },
-    "game.yourAnswer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your answer: %@"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jibu lako: %@"
-          }
-        }
-      }
-    },
     "game.youTyped" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3846,6 +3825,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uliandika: %@"
+          }
+        }
+      }
+    },
+    "game.yourAnswer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer: %@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jibu lako: %@"
           }
         }
       }
@@ -3952,59 +3948,158 @@
         }
       }
     },
-    "Ghairi" : {
-
+    "parental.answer.placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the answer here"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andika jibu hapa"
+          }
+        }
+      }
     },
-    "Haipatikani" : {
-
+    "parental.cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghairi"
+          }
+        }
+      }
     },
-    "Historia" : {
-
+    "parental.continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endelea"
+          }
+        }
+      }
     },
-    "Historia ya Siku" : {
-
+    "parental.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Futa"
+          }
+        }
+      }
     },
-    "Ili kuendelea, jibu swali hili:" : {
-
+    "parental.error.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a number only"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tafadhali andika nambari tu"
+          }
+        }
+      }
     },
-    "Kamusi ya Kiswahili" : {
-
+    "parental.error.wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong answer. Here is a new question."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jibu si sahihi. Hili hapa swali jipya."
+          }
+        }
+      }
     },
-    "Later" : {
-
+    "parental.instruction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To continue, answer this question:"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ili kuendelea, jibu swali hili:"
+          }
+        }
+      }
     },
-    "Lo! Jamani!" : {
-
+    "parental.question" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is %1$@ plus %2$@?"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ jumlisha %2$@ ni ngapi?"
+          }
+        }
+      }
     },
-    "MAANA" : {
-
-    },
-    "Maktaba" : {
-
-    },
-    "Matokeo" : {
-
-    },
-    "METHALI AMBATANISHI %lld" : {
-
-    },
-    "Mfano: " : {
-
-    },
-    "Mipangilio" : {
-
-    },
-    "MNYAMBULIKO" : {
-
-    },
-    "Mwelekeo" : {
-
-    },
-    "Neno na Methali ya Siku" : {
-
-    },
-    "No" : {
-
+    "parental.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parents Only"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wazazi Pekee"
+          }
+        }
+      }
     },
     "progress.achievements" : {
       "extractionState" : "manual",
@@ -4533,15 +4628,6 @@
         }
       }
     },
-    "Retry" : {
-
-    },
-    "Review Now" : {
-
-    },
-    "Sawa" : {
-
-    },
     "scope.daily" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4626,9 +4712,6 @@
           }
         }
       }
-    },
-    "Sehemu" : {
-
     },
     "settings.games.header" : {
       "extractionState" : "manual",
@@ -4867,75 +4950,6 @@
           }
         }
       }
-    },
-    "SwahiLib" : {
-
-    },
-    "Tafuta" : {
-
-    },
-    "Tafuta Kamusi kwa Kina" : {
-
-    },
-    "Tafuta Katikati ya Maneno" : {
-
-    },
-    "Tafuta kwa Kina" : {
-
-    },
-    "Tafuta kwa Sauti" : {
-
-    },
-    "Tafuta Mwanzo wa Maneno" : {
-
-    },
-    "Tafuta Mwisho wa Maneno" : {
-
-    },
-    "Tazama Maelezo Zaidi" : {
-
-    },
-    "Upgrade" : {
-
-    },
-    "Upgrade to PRO" : {
-
-    },
-    "Utaondoa maneno na methali zote za siku zilizopita." : {
-
-    },
-    "Utaondoa usomaji wako wa hivi karibuni." : {
-
-    },
-    "Utaondoa utafutaji wako wa hivi karibuni." : {
-
-    },
-    "Vipendwa" : {
-
-    },
-    "Vipendwa kwanza" : {
-
-    },
-    "Wakati wa Arifa" : {
-
-    },
-    "Wazazi Pekee" : {
-
-    },
-    "Wezesha Arifa (Notifications)" : {
-
-    },
-    "Would you leave a review?" : {
-
-    },
-    "Yes" : {
-
-    },
-    "You are currently limited to only 1 listing" : {
-
-    },
-    "Z → A" : {
-
     }
   },
   "version" : "1.0"

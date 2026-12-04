@@ -14,6 +14,7 @@ struct SettingsForm: View {
     
     @State private var notificationTime = Date()
     @State private var notificationsEnabled = true
+    @State private var gatedAction: SettingsGatedAction?
     
     var body: some View {
         Form {
@@ -60,15 +61,28 @@ struct SettingsForm: View {
                     systemImage: "text.badge.star",
                     title: L10n.leaveReview,
                     subtitle: L10n.leaveReviewDesc,
-                    action: viewModel.promptReview
+                    action: { gatedAction = .review }
                 )
                 SettingsRow(
                     systemImage: "envelope",
                     title: L10n.contactUs,
                     subtitle: L10n.contactUsDesc,
-                    action: AppUtilities.sendEmail
+                    action: { gatedAction = .email }
                 )
             }
         }
+        .parentalGate(item: $gatedAction) { action in
+            switch action {
+            case .review: viewModel.promptReview()
+            case .email: AppUtilities.sendEmail()
+            }
+        }
     }
+}
+
+enum SettingsGatedAction: String, Identifiable {
+    case review
+    case email
+
+    var id: String { rawValue }
 }

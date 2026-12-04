@@ -29,16 +29,11 @@ struct ShareFAB: View {
     @Binding var trialDialog: TrialDialogKind?
 
     @State private var showShareSheet = false
+    @State private var showParentalGate = false
 
     var body: some View {
         Button {
-            trialDialog = TrialGate.attempt(
-                .share,
-                prefsRepo: prefsRepo,
-                isProUser: isProUser
-            ) {
-                showShareSheet = true
-            }
+            showParentalGate = true
         } label: {
             Image(systemName: "square.and.arrow.up")
                 .font(.system(size: 20, weight: .semibold))
@@ -51,6 +46,15 @@ struct ShareFAB: View {
                 )
         }
         .buttonStyle(ScaleButtonStyle())
+        .parentalGate(isPresented: $showParentalGate) {
+            trialDialog = TrialGate.attempt(
+                .share,
+                prefsRepo: prefsRepo,
+                isProUser: isProUser
+            ) {
+                showShareSheet = true
+            }
+        }
         .padding()
         .sheet(isPresented: $showShareSheet) {
             ActivityShareSheet(items: [shareText])

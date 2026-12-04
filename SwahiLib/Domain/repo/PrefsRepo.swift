@@ -18,12 +18,6 @@ class PrefsRepo {
         get { userDefaults.bool(forKey: PrefConstants.isUserAKid) }
         set { userDefaults.set(newValue, forKey: PrefConstants.isUserAKid) }
     }
-    
-    var shownParentalGate: Bool {
-        get { userDefaults.bool(forKey: PrefConstants.shownParentalGate) }
-        set { userDefaults.set(newValue, forKey: PrefConstants.shownParentalGate) }
-    }
-    
     var gameMusicEnabled: Bool {
         get { userDefaults.object(forKey: PrefConstants.gameMusicEnabled) as? Bool ?? true }
         set { userDefaults.set(newValue, forKey: PrefConstants.gameMusicEnabled) }

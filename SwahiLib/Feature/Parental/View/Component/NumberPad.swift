@@ -59,6 +59,6 @@ struct NumberPadKey: View {
             .background(RoundedRectangle(cornerRadius: 12).fill(Color(.systemGray5)))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label ?? "Delete")
+        .accessibilityLabel(label ?? localized("parental.delete"))
     }
 }

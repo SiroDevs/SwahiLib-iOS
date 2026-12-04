@@ -103,6 +103,7 @@ final class ReviewPromptManager: ObservableObject {
 private struct ReviewPromptModifier: ViewModifier {
     @ObservedObject private var manager = ReviewPromptManager.shared
     @Environment(\.requestReview) private var requestReview
+    @State private var showReviewGate = false
 
     let isEnabled: Bool
 
@@ -126,10 +127,7 @@ private struct ReviewPromptModifier: ViewModifier {
                 case .review:
                     Button("Review Now") {
                         manager.reviewNow()
-                        Task { @MainActor in
-                            try? await Task.sleep(nanoseconds: 500_000_000)
-                            requestReview()
-                        }
+                        showReviewGate = true
                     }
                     Button("Later", role: .cancel) { manager.later() }
                 }
@@ -138,6 +136,7 @@ private struct ReviewPromptModifier: ViewModifier {
                     Text("A quick rating helps other people find the app.")
                 }
             }
+            .parentalGate(isPresented: $showReviewGate) { requestReview() }
     }
 }
 

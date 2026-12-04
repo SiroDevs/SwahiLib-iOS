@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct HomeSearch: View {
     @ObservedObject var viewModel: HomeViewModel
@@ -18,6 +17,7 @@ struct HomeSearch: View {
     @State private var selectedLetter: String? = nil
     @State private var isSearching: Bool = true
     @State private var showPaywall: Bool = false
+    @State private var showSettingsGate = false
     @State private var scrollViewProxy: ScrollViewProxy? = nil
     @State private var isAtTop: Bool = true
     @State private var trialDialog: TrialDialogKind? = nil
@@ -54,7 +54,7 @@ struct HomeSearch: View {
                 .padding(.top, 8)
                 .alert(voiceAlertTitle, isPresented: showVoiceAlert) {
                     if voice.problem == .permissionDenied {
-                        Button("Fungua Mipangilio") { VoiceSearchManager.openSettings() }
+                        Button("Fungua Mipangilio") { showSettingsGate = true }
                         Button("Ghairi", role: .cancel) {}
                     } else {
                         Button("Sawa", role: .cancel) {}
@@ -143,9 +143,8 @@ struct HomeSearch: View {
                 }
             }
             .trialGateAlert($trialDialog, onUpgrade: { showPaywall = true })
-            .sheet(isPresented: $showPaywall) {
-                PaywallView(displayCloseButton: true)
-            }
+            .gatedPaywall(isPresented: $showPaywall)
+            .parentalGate(isPresented: $showSettingsGate) { VoiceSearchManager.openSettings() }
             .navigationTitle("SwahiLib")
             .toolbarTitleDisplayMode(.inline)
             .toolbarBackground(.regularMaterial, for: .navigationBar)

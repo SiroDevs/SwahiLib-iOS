@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct LikesView: View {
     @StateObject private var viewModel: LikesViewModel = {
@@ -40,9 +39,7 @@ struct LikesView: View {
                 }
             }
         }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(displayCloseButton: true)
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .padding(.vertical)
         .navigationTitle("Vipendwa")
         .navigationBarTitleDisplayMode(.inline)

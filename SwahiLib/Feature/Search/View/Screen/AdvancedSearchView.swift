@@ -11,7 +11,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct AdvancedSearchView: View {
     @ObservedObject var viewModel: SearchViewModel
@@ -89,9 +88,7 @@ struct AdvancedSearchView: View {
                 SearchModeMenu(searchMode: $viewModel.searchMode)
             }
         }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(displayCloseButton: true)
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .animation(.easeInOut(duration: 0.2), value: isAtTop)
     }
 

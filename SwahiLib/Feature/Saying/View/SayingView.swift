@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct SayingView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -34,9 +33,7 @@ struct SayingView: View {
             }
         }
         .trialGateAlert($trialDialog, onUpgrade: { showPaywall = true })
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(displayCloseButton: true)
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .toolbar(.hidden, for: .tabBar)
         .toolbarTitleDisplayMode(.inline)
         .task({viewModel.loadSaying(saying)})

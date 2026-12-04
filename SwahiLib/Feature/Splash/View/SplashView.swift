@@ -19,14 +19,7 @@ struct SplashView: View {
     
     var body: some View {
         Group {
-            // The parental gate is always the very first screen for a user who
-            // hasn't passed it yet, regardless of launch path (normal, deep link,
-            // notification) and without waiting for init or the data sync.
-            if viewModel.needsParentalGate {
-                ParentalGateView {
-                    viewModel.completeParentalGate()
-                }
-            } else if navigateToNextScreen {
+            if navigateToNextScreen {
                 destinationView
             } else {
                 SplashContent()
@@ -47,21 +40,16 @@ struct SplashView: View {
         .animation(.easeInOut, value: navigateToNextScreen)
     }
     
-    /// First-time, non-PRO users get the paywall right after the gate.
-    private var showLaunchPaywall: Bool {
-        viewModel.passedGateThisSession && !viewModel.isProUser
-    }
-    
     @ViewBuilder
     private var destinationView: some View {
         if viewModel.prefsRepo.isDataLoaded {
             if deepLinked {
                 WordView(deepLinked: true, word: word)
             } else {
-                HomeView(showPaywallOnLaunch: showLaunchPaywall)
+                HomeView()
             }
         } else {
-            InitView(showPaywallOnLaunch: showLaunchPaywall)
+            InitView()
         }
     }
 }

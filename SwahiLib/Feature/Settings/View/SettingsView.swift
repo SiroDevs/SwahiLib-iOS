@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import RevenueCatUI
 
 struct SettingsView: View {
     @ObservedObject var viewModel: HomeViewModel
@@ -49,9 +48,7 @@ struct SettingsView: View {
         } message: {
             Text(localized("settings.games.reset.message"))
         }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(displayCloseButton: true)
-        }
+        .gatedPaywall(isPresented: $showPaywall)
         .navigationTitle("Mipangilio")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.regularMaterial, for: .navigationBar)
